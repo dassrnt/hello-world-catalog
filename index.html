@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Template Catalog — browse and preview web templates.">
+  <title>Template Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════ DOT GRID CANVAS ═══════════ -->
+  <canvas id="dotCanvas"></canvas>
+
+  <!-- ═══════════ CATALOG GRID ═══════════ -->
+  <div class="catalog" id="catalog">
+
+    <!-- Card 1: Hello World template -->
+    <div class="card" id="card-hello" onclick="openTemplate()">
+      <div class="card-content">
+        <div class="card-hello-text">
+          <span class="ch">H</span>
+          <span class="ch">e</span>
+          <span class="ch">l</span>
+          <span class="ch">l</span>
+          <span class="ch">o</span>
+        </div>
+        <div class="card-world-text">
+          <span class="cw">W</span>
+          <span class="cw">o</span>
+          <span class="cw">r</span>
+          <span class="cw">l</span>
+          <span class="cw">d</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty placeholder cards -->
+    <div class="card empty"><span class="empty-icon">+</span></div>
+    <div class="card empty"><span class="empty-icon">+</span></div>
+    <div class="card empty"><span class="empty-icon">+</span></div>
+  </div>
+
+  <!-- ═══════════ FULLSCREEN TEMPLATE VIEW ═══════════ -->
+  <div class="fullscreen" id="fullscreen">
+
+    <!-- Top bar — only visible when cursor is near top -->
+    <div class="top-bar" id="topBar">
+      <button class="back-btn" id="backBtn" onclick="closeTemplate(event)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Full-size Hello World template -->
+    <main class="hero">
+      <h1 class="hello-full">
+        <span class="letter-hello">H</span>
+        <span class="letter-hello">e</span>
+        <span class="letter-hello">l</span>
+        <span class="letter-hello">l</span>
+        <span class="letter-hello">o</span>
+      </h1>
+      <h2 class="world-full">
+        <span class="letter-world">W</span>
+        <span class="letter-world">o</span>
+        <span class="letter-world">r</span>
+        <span class="letter-world">l</span>
+        <span class="letter-world">d</span>
+      </h2>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+/* ══════════════════════════════════════════════════════
+   RESET
+   ══════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Inter', sans-serif;
+  cursor: default;
+}
+
+/* ══════════════════════════════════════════════════════
+   DOT GRID CANVAS
+   ══════════════════════════════════════════════════════ */
+#dotCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* ══════════════════════════════════════════════════════
+   CATALOG GRID
+   ══════════════════════════════════════════════════════ */
+.catalog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  padding: 2rem;
+  height: 100vh;
+  align-content: start;
+}
+
+/* ══════════════════════════════════════════════════════
+   CARD — shared
+   ══════════════════════════════════════════════════════ */
+.card {
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.45s cubic-bezier(.25, .8, .25, 1),
+              box-shadow 0.45s cubic-bezier(.25, .8, .25, 1),
+              border-color 0.45s ease;
+}
+
+/* Position-aware transform-origin so cards expand toward center */
+.card:nth-child(1) { transform-origin: top left; }
+.card:nth-child(2) { transform-origin: top center; }
+.card:nth-child(3) { transform-origin: top center; }
+.card:nth-child(4) { transform-origin: top right; }
+
+/* Hover — expand 2× with subtle edge glow */
+.card:not(.empty):hover {
+  transform: scale(2);
+  z-index: 20;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 0 40px rgba(255, 255, 255, 0.04),
+    0 0 12px rgba(255, 255, 255, 0.06),
+    0 0 35px rgba(255, 255, 255, 0.03);
+}
+
+/* ══════════════════════════════════════════════════════
+   CARD — Hello World content (miniature)
+   ══════════════════════════════════════════════════════ */
+.card-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.card-hello-text {
+  font-family: 'Anton', sans-serif;
+  font-size: 4.2vw;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  line-height: 1;
+}
+
+.card-world-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 1.1vw;
+  text-transform: uppercase;
+  letter-spacing: 0.8em;
+  display: flex;
+  justify-content: center;
+  line-height: 1;
+  margin-top: 0.3vw;
+}
+
+/* Gradient text for card letters */
+.ch, .cw {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cw {
+  margin-right: 0.8em;
+}
+.cw:last-child {
+  margin-right: 0;
+}
+
+/* ── Preview animation on card hover ─────────────────── */
+.card:hover .ch {
+  animation: hello-demo 3s ease infinite;
+}
+.card:hover .ch:nth-child(1) { animation-delay: 0s; }
+.card:hover .ch:nth-child(2) { animation-delay: 0.15s; }
+.card:hover .ch:nth-child(3) { animation-delay: 0.30s; }
+.card:hover .ch:nth-child(4) { animation-delay: 0.45s; }
+.card:hover .ch:nth-child(5) { animation-delay: 0.60s; }
+
+@keyframes hello-demo {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  15% {
+    transform: scale(1.15);
+    filter: brightness(1.5) drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+  }
+  35% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.card:hover .cw {
+  animation: world-demo 3s ease infinite;
+}
+.card:hover .cw:nth-child(1) { animation-delay: 1.2s; }
+.card:hover .cw:nth-child(2) { animation-delay: 1.35s; }
+.card:hover .cw:nth-child(3) { animation-delay: 1.50s; }
+.card:hover .cw:nth-child(4) { animation-delay: 1.65s; }
+.card:hover .cw:nth-child(5) { animation-delay: 1.80s; }
+
+@keyframes world-demo {
+  0%, 100% {
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: brightness(1);
+  }
+  15% {
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.7),
+      0 0 20px rgba(255, 255, 255, 0.4),
+      0 0 40px rgba(255, 255, 255, 0.2);
+    filter: brightness(1.3);
+  }
+  35% {
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: brightness(1);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   EMPTY CARDS
+   ══════════════════════════════════════════════════════ */
+.card.empty {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.card.empty:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.empty-icon {
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.1);
+  font-weight: 300;
+  transition: color 0.3s ease;
+}
+
+.card.empty:hover .empty-icon {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* ══════════════════════════════════════════════════════
+   FULLSCREEN OVERLAY — fade to black, then reveal
+   ══════════════════════════════════════════════════════ */
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.fullscreen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Template content fades in AFTER the black overlay appears */
+.fullscreen .hero {
+  opacity: 0;
+  transition: opacity 0.6s ease 0.35s;
+}
+
+.fullscreen.active .hero {
+  opacity: 1;
+}
+
+/* ── Hero (full-size template) ───────────────────────── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+}
+
+.hello-full {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 14vw;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  line-height: 1;
+}
+
+.world-full {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 3.5vw;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  line-height: 1;
+  margin-top: 0.5vw;
+}
+
+/* Fullscreen letter styles */
+.letter-hello {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  cursor: default;
+}
+
+.letter-hello:hover {
+  transform: scale(1.15);
+  background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: brightness(1.4) drop-shadow(0 0 0.15em rgba(255, 255, 255, 0.35));
+}
+
+.letter-world {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: text-shadow 0.3s ease, filter 0.3s ease;
+  cursor: default;
+  margin-right: 0.8em;
+}
+
+.letter-world:last-child {
+  margin-right: 0;
+}
+
+.letter-world:hover {
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 30px rgba(255, 255, 255, 0.5),
+    0 0 60px rgba(255, 255, 255, 0.3),
+    0 0 90px rgba(255, 255, 255, 0.15);
+  filter: brightness(1.2);
+}
+
+/* ══════════════════════════════════════════════════════
+   TOP BAR (fullscreen only)
+   ══════════════════════════════════════════════════════ */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(100, 100, 100, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1.2rem;
+  z-index: 110;
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.top-bar.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
